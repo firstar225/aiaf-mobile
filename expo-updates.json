@@ -1,0 +1,9 @@
+{
+  "updates": {
+    "url": "https://u.expo.dev/${EXPO_PUBLIC_EAS_PROJECT_ID}",
+    "enabled": true,
+    "fallbackToCacheTimeout": 0,
+    "codeSigning": false,
+    "channel": "production"
+  }
+}

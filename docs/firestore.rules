@@ -1,0 +1,100 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Fonction utilitaire : vérifier si l'utilisateur est authentifié
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Fonction utilitaire : vérifier si l'UID correspond
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    // === COLLECTION USERS ===
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+      allow create: if isAuthenticated();
+    }
+
+    // === COLLECTION OFFERS (publique en lecture) ===
+    match /offers/{offerId} {
+      allow read: if true;
+      allow write: if isAuthenticated() && request.auth.token.isAdmin == true;
+    }
+
+    // === COLLECTION PROJECTS (publique en lecture) ===
+    match /projects/{projectId} {
+      allow read: if true;
+      allow write: if isAuthenticated() && request.auth.token.isAdmin == true;
+    }
+
+    // === COLLECTION SERVICES (publique en lecture) ===
+    match /services/{serviceId} {
+      allow read: if true;
+      allow write: if isAuthenticated() && request.auth.token.isAdmin == true;
+    }
+
+    // === COLLECTION NEWS (publique en lecture) ===
+    match /news/{newsId} {
+      allow read: if true;
+      allow write: if isAuthenticated() && request.auth.token.isAdmin == true;
+    }
+
+    // === COLLECTION RESERVATIONS ===
+    match /reservations/{reservationId} {
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        request.auth.token.isAdmin == true
+      );
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        request.auth.token.isAdmin == true
+      );
+      allow delete: if isAuthenticated() && request.auth.token.isAdmin == true;
+    }
+
+    // === COLLECTION SUBSCRIPTIONS ===
+    match /subscriptions/{subscriptionId} {
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        request.auth.token.isAdmin == true
+      );
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && request.auth.token.isAdmin == true;
+      allow delete: if isAuthenticated() && request.auth.token.isAdmin == true;
+    }
+
+    // === COLLECTION CUSTOM REQUESTS ===
+    match /customRequests/{requestId} {
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        request.auth.token.isAdmin == true
+      );
+      allow create: if isAuthenticated();
+      allow update: if isAuthenticated() && request.auth.token.isAdmin == true;
+      allow delete: if isAuthenticated() && request.auth.token.isAdmin == true;
+    }
+
+    // === COLLECTION NOTIFICATIONS ===
+    match /notifications/{notificationId} {
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid
+      );
+      allow write: if isAuthenticated() && request.auth.token.isAdmin == true;
+    }
+
+    // === COLLECTION DOCUMENTS ===
+    match /documents/{documentId} {
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        resource.data.isPublic == true ||
+        request.auth.token.isAdmin == true
+      );
+      allow write: if isAuthenticated() && request.auth.token.isAdmin == true;
+    }
+  }
+}

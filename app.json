@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "AIAF Côte d'Ivoire",
+    "slug": "mobile-aiaf",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "aiaf",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "ci.aiaf.mobile",
+      "config": {
+        "googleMapsApiKey": "YOUR_GOOGLE_MAPS_API_KEY_HERE"
+      },
+      "associatedDomains": ["applinks:aiaf.ci"],
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Utilisé pour vous connecter rapidement avec Face ID",
+        "NSLocationWhenInUseUsageDescription": "Utilisé pour afficher les biens immobiliers près de chez vous"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#1D4ED8",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "package": "com.aiaf.mobile_aiaf",
+      "googleServicesFile": "./google-services.json",
+      "config": {
+        "googleMaps": {
+          "apiKey": "YOUR_GOOGLE_MAPS_API_KEY_HERE"
+        }
+      },
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            { "scheme": "aiaf", "host": "*", "pathPrefix": "/" },
+            { "scheme": "https", "host": "aiaf.ci", "pathPrefix": "/" }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#1D4ED8",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "150df063-28e3-4578-8e2b-6ad6cefbf038"
+      }
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
