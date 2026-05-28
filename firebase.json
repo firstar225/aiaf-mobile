@@ -1,0 +1,16 @@
+{
+  "firestore": {
+    "rules": "docs/firestore.rules",
+    "indexes": "docs/firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "docs/storage.rules"
+  },
+  "hosting": {
+    "public": "web-build",
+    "ignore": ["firebase.json", "**/node_modules/**"],
+    "rewrites": [
+      { "source": "**", "destination": "/index.html" }
+    ]
+  }
+}

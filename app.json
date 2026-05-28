@@ -13,7 +13,10 @@
       "config": {
         "googleMapsApiKey": "YOUR_GOOGLE_MAPS_API_KEY_HERE"
       },
-      "associatedDomains": ["applinks:aiaf.ci"],
+      "associatedDomains": [
+        "applinks:aiaf.ci",
+        "applinks:aiaf.ci"
+      ],
       "infoPlist": {
         "NSFaceIDUsageDescription": "Utilisé pour vous connecter rapidement avec Face ID",
         "NSLocationWhenInUseUsageDescription": "Utilisé pour afficher les biens immobiliers près de chez vous"
@@ -38,10 +41,41 @@
           "action": "VIEW",
           "autoVerify": true,
           "data": [
-            { "scheme": "aiaf", "host": "*", "pathPrefix": "/" },
-            { "scheme": "https", "host": "aiaf.ci", "pathPrefix": "/" }
+            {
+              "scheme": "aiaf",
+              "host": "*",
+              "pathPrefix": "/"
+            },
+            {
+              "scheme": "https",
+              "host": "aiaf.ci",
+              "pathPrefix": "/"
+            }
           ],
-          "category": ["BROWSABLE", "DEFAULT"]
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        },
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "aiaf",
+              "host": "*",
+              "pathPrefix": "/"
+            },
+            {
+              "scheme": "https",
+              "host": "aiaf.ci",
+              "pathPrefix": "/"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
         }
       ]
     },
@@ -67,6 +101,13 @@
     },
     "experiments": {
       "typedRoutes": true
+    },
+    "owner": "firstar",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/150df063-28e3-4578-8e2b-6ad6cefbf038"
     }
   }
 }
